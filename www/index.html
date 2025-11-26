@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Non-Convex Weighted CVT Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #canvas-container {
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        #controls {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .mode-btn {
+            background-color: #6c757d;
+            opacity: 0.7;
+        }
+
+        .mode-btn.active {
+            background-color: #007bff;
+            opacity: 1;
+            font-weight: bold;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        input[type="range"] {
+            width: 150px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Non-Convex Weighted CVT Demo</h1>
+
+    <div id="canvas-container">
+        <canvas id="cvt-canvas" width="800" height="600"></canvas>
+    </div>
+
+    <div id="controls">
+        <div class="control-group">
+            <label>Mode:</label>
+            <div class="btn-group">
+                <button id="btn-mode-draw" class="mode-btn active">Draw Polygon</button>
+                <button id="btn-mode-add" class="mode-btn">Add Points</button>
+            </div>
+        </div>
+
+        <div id="instruction-panel"
+            style="margin: 10px 0; padding: 10px; background: #e9ecef; border-radius: 4px; color: #495057; font-size: 14px;">
+            Click on the canvas to add vertices. The polygon will update automatically.
+        </div>
+
+        <div class="control-group" id="group-draw-actions">
+            <button id="btn-close-poly" style="background-color: #28a745; display: none;">Close Polygon</button>
+            <button id="btn-clear-poly" style="background-color: #dc3545;">Clear Polygon</button>
+        </div>
+
+        <div class="control-group" id="group-point-actions" style="display: none;">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="control-group">
+                    <label>Weight:</label>
+                    <input type="range" id="input-weight" min="1" max="50" value="10">
+                    <span id="val-weight" style="font-weight: bold; min-width: 20px;">10</span>
+                </div>
+                <div class="control-group">
+                    <label>Add Random Points:</label>
+                    <input type="number" id="input-num-points" value="10" min="1" max="1000" style="width: 60px;">
+                    <button id="btn-add-batch">Add</button>
+                </div>
+                <div class="control-group">
+                    <button id="btn-clear-points" style="background-color: #dc3545;">Clear Points</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-group"
+            style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px; width: 100%;">
+            <button id="btn-step" style="background-color: #28a745;">Step (1 Iteration)</button>
+            <button id="btn-run" style="background-color: #17a2b8;">Run Animation</button>
+            <span id="status" style="margin-left: auto; color: #666;">Ready</span>
+        </div>
+    </div>
+
+    <script src="./bootstrap.js"></script>
+</body>
+
+</html>
